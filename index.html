@@ -6,7 +6,10 @@
 <title>Wedding Invitation</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500;1,600;1,700&family=Jost:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root { --art: url("./biya.jpg");}
+:root {
+  --cover-art: url("./cover.png");
+  --art: url("./biya.jpg");
+}
 [data-theme=royal]{--bg:#5A0F1E;--bg2:#480B17;--ink:#F7E9CF;--acc:#E0B25A;--card:rgba(255,255,255,.07);--btn:#E0B25A;--btn-ink:#3A0912}
 [data-theme=garden]{--bg:#DEDDC9;--bg2:#DDD8C4;--ink:#3B2A1E;--acc:#B2495F;--card:rgba(255,255,255,.62);--btn:#B2495F;--btn-ink:#fff}
 [data-theme=midnight]{--bg:#0E1836;--bg2:#091126;--ink:#E9ECF7;--acc:#A9BEFF;--card:rgba(255,255,255,.06);--btn:#A9BEFF;--btn-ink:#091126}
@@ -44,7 +47,26 @@ input[type=text],input[type=number],textarea{width:100%;padding:12px;border-radi
 .opts label:has(input:checked){background:var(--btn);color:var(--btn-ink)}
 .opts label:has(input:focus-visible),.btn:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .send{text-align:center;margin-top:16px}
-#cover{position:fixed;inset:0;z-index:20;background:#DEDDC9 var(--art) no-repeat center bottom/cover;color:#3B2A1E;text-shadow:0 0 10px rgba(255,255,255,.75);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:13vh !important;text-align:center;padding:24px;transition:opacity .7s,visibility .7s}
+#cover{position:fixed;inset:0;z-index:20;background:#DEDDC9 var(--cover-art) no-repeat center bottom/cover;color:#3B2A1E;text-shadow:0 0 10px rgba(255,255,255,.75);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:13vh !important;text-align:center;padding:24px;transition:opacity .7s,visibility .7s}
+/* Make cover text pop over the dark green foliage */
+#cover {
+  background:
+    linear-gradient(to bottom, rgba(12, 24, 14, 0.72) 0%, rgba(12, 24, 14, 0.38) 42%, rgba(12, 24, 14, 0) 68%),
+    #1f2d20 var(--cover-art) no-repeat center bottom / cover;
+  color: #FFF9EE !important;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.75) !important;
+  padding-top: 9vh !important;
+}
+#cover .small {
+  color: #F5D791 !important;
+  font-size: 20px !important;
+  letter-spacing: 0.14em !important;
+  text-transform: uppercase;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85) !important;
+}
+#cover .names span {
+  color: #F5D791 !important;
+}
 #cover.gone{opacity:0;visibility:hidden}
 .env{font-size:64px;margin-bottom:6px}
 #dock{position:fixed;z-index:10;left:0;right:0;bottom:0;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:var(--bg2);border-top:1px solid color-mix(in srgb,var(--acc) 40%,transparent);display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;font-size:13px}
